@@ -448,3 +448,17 @@ También se comprobó que, después de eliminar la cola, el siguiente de la nuev
  eliminar(condicion)                  O(n)          Necesita localizar el nodo y, cuando corresponde, suanterior. 
 
 Las tres operaciones tienen complejidad lineal debido al recorrido necesario para encontrar los nodos. Una vez encontrados, los cambios de referencias se realizan en tiempo constante.
+
+Minireto 4 
+Operación	            Lista enlazada	                  Arreglo
+Agregar al final	    O(1), usando referencia a cola	  O(1) amortizado con push()
+Agregar al inicio	    O(1), actualizando cabeza	        O(n), porque desplaza elementos
+Acceder a posición k	O(n), recorriendo nodos	          O(1), mediante índice
+Buscar un elemento	  O(n), recorriendo nodos	          O(n), búsqueda lineal
+Eliminar el primero	  O(1), actualizando cabeza	        O(n), porque desplaza elementos
+
+La lista enlazada permite agregar y eliminar elementos al inicio en tiempo constante, ya que solo necesita actualizar referencias entre nodos. También permite agregar al final en O(1) gracias a la referencia a la cola.
+
+Por otro lado, los arreglos permiten acceder directamente a una posición mediante su índice en O(1), pero insertar o eliminar elementos al inicio requiere desplazar los demás elementos.
+
+Ambas estructuras tienen una búsqueda lineal de O(n). La elección depende de las operaciones que se realicen con mayor frecuencia.
