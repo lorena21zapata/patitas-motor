@@ -39,6 +39,14 @@ Costo total: $275.000
 
 Se crearon tres nodos, se enlazaron manualmente en orden cronológico y se comprobó que el recorrido y la suma funcionan correctamente.
 
+Se modificó intencionalmente la referencia nodo1.siguiente, asignándole el valor null.
+
+Antes de modificarla, los tres nodos estaban conectados mediante la propiedad siguiente. Después de la modificación, el primer nodo dejó de apuntar al segundo.
+
+Como consecuencia, al recorrer la lista desde cabeza, solamente se pudo acceder al nodo de Vacunación. Los nodos de Control de peso y Limpieza dental continuaron existiendo en memoria, pero dejaron de ser alcanzables desde la cabeza.
+
+Esto demuestra que las listas enlazadas dependen de sus referencias para conservar la conexión entre los elementos. Si se pierde un enlace, los nodos posteriores dejan de estar disponibles durante el recorrido.
+
 MiniReto 2: 
 
 
@@ -198,25 +206,25 @@ tamanio = 4
 
 El nuevo nodo se conecta antes de la cabeza anterior. La cola permanece sin cambios.
 
-Operación
+Operación             Complejidad     Justificación
 
-Complejidad
+agregarAlFinal(dato)  O(1)            Utiliza directamente la referencia cola, sin recorrer la lista.
 
-Justificación
-
-agregarAlFinal(dato)
-
-O(1)
-
-Utiliza directamente la referencia cola, sin recorrer la lista.
-
-agregarAlInicio(dato)
-
-O(1)
-
-Utiliza directamente la referencia cabeza, sin recorrer la lista.
+agregarAlInicio(dato) O(1)            Utiliza directamente la referencia cabeza, sin recorrer la lista.
 
 Ambas operaciones tienen complejidad constante porque realizan una cantidad fija de cambios en las referencias, independientemente de la cantidad de nodos existentes.
+
+3. Complejidad de las operaciones de consulta y recorrido
+ Operación            Complejidad  Justificación 
+
+ recorrer(callback)   O(n)         Visita cada nodo de la lista y ejecuta una función por cada dato. 
+ aArreglo()           O(n)         Recorre todos los nodos y agrega sus datos a un nuevo arreglo. 
+ estaVacia()          O(1)         Comprueba directamente si la referencia cabeza es null. 
+ obtenerTamanio()     O(1)         Devuelve el valor almacenado en la propiedad tamanio, sin recorrer la lista. 
+
+Las operaciones de consulta directa tienen complejidad constante porque acceden a una propiedad de la lista. En cambio, recorrer y aArreglo tienen complejidad lineal porque necesitan visitar todos los nodos.
+
+Por lo tanto, cuando aumenta la cantidad de elementos, también aumenta el trabajo necesario para recorrer la lista o convertirla en un arreglo.
 
 4. Verificación de las pruebas
 
@@ -269,47 +277,19 @@ También se comprobó que el último nodo tiene siguiente = null.
 
 Se implementaron seis escenarios en pruebas/lista.js:
 
-Caso
+Caso      Operación                             Resultado
 
-Operación
+1         Agregar al final en lista vacía       Correcto
 
-Resultado
+2         Agregar al final con un nodo          Correcto
 
-1
+3         Agregar al final con varios nodos     Correcto
 
-Agregar al final en lista vacía
+4         Agregar al inicio en lista vacía      Correcto
 
-Correcto
+5         Agregar al inicio con un nodo         Correcto
 
-2
-
-Agregar al final con un nodo
-
-Correcto
-
-3
-
-Agregar al final con varios nodos
-
-Correcto
-
-4
-
-Agregar al inicio en lista vacía
-
-Correcto
-
-5
-
-Agregar al inicio con un nodo
-
-Correcto
-
-6
-
-Agregar al inicio con varios nodos
-
-Correcto
+6         Agregar al inicio con varios nodos    Correcto
 
 En las pruebas se verificaron las referencias cabeza y cola, el valor de tamanio, el orden de los datos mediante aArreglo() y la referencia siguiente del último nodo.
 
@@ -322,3 +302,149 @@ El último nodo siempre tiene siguiente = null.
 El contador tamanio coincide con la cantidad de nodos.
 
 La inserción al inicio y al final conserva el orden esperado.
+
+
+
+MiniReto 3
+
+1. Operación de búsqueda
+
+Se implementó el método `buscar(condicion)`, que recorre la lista desde la cabeza y evalúa cada dato mediante una función de condición.
+
+Cuando encuentra el primer dato que cumple la condición, lo devuelve. Si termina el recorrido sin encontrar coincidencias, devuelve `null`.
+
+Se realizaron dos pruebas:
+- Búsqueda de una atención existente: devolvió el objeto correspondiente.
+- Búsqueda de una atención inexistente: devolvió `null`.
+
+Complejidad: O(n), porque en el peor caso debe recorrer todos los nodos.
+
+2. Inserción después de un nodo
+
+Se implementó `insertarDespuesDe(condicion, dato)`, que busca el primer nodo que cumple una condición e inserta uno nuevo después de él.
+
+Para realizar la inserción se modifican dos referencias:
+
+1. El nuevo nodo apunta al nodo que originalmente estaba después del nodo encontrado.
+2. El nodo encontrado pasa a apuntar al nuevo nodo.
+
+También se contempla el caso en el que se inserta después de la cola. En ese escenario, se actualiza la referencia `cola`.
+
+Se realizaron pruebas de inserción intermedia y de inserción después de la cola. En ambas se verificaron el orden de los datos, la referencia `cola` y el tamaño.
+
+**Complejidad: O(n)**, porque primero se debe recorrer la lista para encontrar el nodo que cumple la condición. La modificación de las referencias, una vez encontrado, es O(1).
+
+3. Eliminación de nodos
+
+Se implementó `eliminar(condicion)`, utilizando dos referencias:
+
+- `actual`: representa el nodo que se está evaluando.
+- `anterior`: representa el nodo que está antes del actual.
+
+Se contemplaron tres casos:
+
+A. Eliminar la cabeza
+
+```text
+Antes:
+
+cabeza
+   |
+   v
+ [N1] ---> [N2] ---> [N3] ---> null
+
+Después:
+
+cabeza
+   |
+   v
+ [N2] ---> [N3] ---> null
+```
+
+La referencia cabeza se actualiza para apuntar al siguiente nodo.
+
+Si se elimina el único nodo de la lista, tanto cabeza como cola pasan a ser null.
+
+B. Eliminar un nodo intermedio
+
+```text
+Antes:
+
+cabeza
+   |
+   v
+ [N1] ---> [N2] ---> [N3] ---> null
+
+Después:
+
+cabeza
+   |
+   v
+ [N1] ------------> [N3] ---> null
+```
+
+El nodo anterior se conecta directamente con el nodo siguiente al eliminado.
+
+C. Eliminar la cola
+
+```text
+Antes:
+
+cabeza
+   |
+   v
+ [N1] ---> [N2] ---> [N3] ---> null
+                        ^
+                       cola
+
+Después:
+
+cabeza
+   |
+   v
+ [N1] ---> [N2] ---> null
+              ^
+             cola
+```
+
+El nodo anterior se convierte en la nueva cola y su propiedad siguiente queda en null.
+
+¿Por qué eliminar la cola requiere recorrer la lista?
+
+En una lista simplemente enlazada, cada nodo contiene una referencia al siguiente, pero no al anterior.
+
+Aunque la lista tiene una referencia directa a la cola, esta no permite conocer directamente cuál es el nodo que la precede.
+
+Por eso es necesario recorrer la lista utilizando las referencias anterior y actual hasta encontrar el último nodo y poder actualizar correctamente la cola.
+
+Complejidad: O(n), porque puede ser necesario recorrer todos los nodos para localizar el elemento y su anterior.
+
+4. Pruebas de casos borde
+
+Se realizaron las siguientes pruebas:
+ Prueba                           Resultado 
+
+ Buscar una atención existente    Correcto 
+ Buscar una atención inexistente  Correcto 
+ Insertar después de un nodo      Correcto 
+ Insertar después de la cola      Correcto 
+ Eliminar de una lista vacía      Correcto 
+ Eliminar el único nodo           Correcto 
+ Eliminar la cabeza               Correcto 
+ Eliminar un nodo intermedio      Correcto 
+ Eliminar la cola                 Correcto 
+ Eliminar un dato inexistente     Correcto 
+
+En las pruebas de eliminación se verificó que cabeza, cola y tamanio conservaran valores correctos.
+
+También se comprobó que, después de eliminar la cola, el siguiente de la nueva cola fuera null y que eliminar un elemento inexistente no modificara la lista.
+
+5. Complejidad de las operaciones
+
+ Operación                            Complejidad   Justificación 
+
+ buscar(condicion)                    O(n)          Puede recorrer todos los nodos. 
+ insertarDespuesDe(condicion, dato)   O(n)          Necesita buscar el nodo antes de insertar. 
+ eliminar(condicion)                  O(n)          Necesita localizar el nodo y, cuando corresponde, suanterior. 
+
+Las tres operaciones tienen complejidad lineal debido al recorrido necesario para encontrar los nodos. Una vez encontrados, los cambios de referencias se realizan en tiempo constante.

@@ -44,7 +44,7 @@ while (actual !== null) {
 }
 
 console.log("Costo total:", costoTotal);
-/*
+
 nodo1.siguiente = null;
 
 actual = cabeza;
@@ -53,4 +53,4 @@ while (actual !== null) {
   console.log(actual.dato.motivo);
   actual = actual.siguiente;
 }
-*/
+
