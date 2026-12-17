@@ -462,3 +462,54 @@ La lista enlazada permite agregar y eliminar elementos al inicio en tiempo const
 Por otro lado, los arreglos permiten acceder directamente a una posición mediante su índice en O(1), pero insertar o eliminar elementos al inicio requiere desplazar los demás elementos.
 
 Ambas estructuras tienen una búsqueda lineal de O(n). La elección depende de las operaciones que se realicen con mayor frecuencia.
+
+MiniReto 5 
+
+Se realizó una prueba de rendimiento con 100.000 turnos utilizando nuestra implementación de Cola enlazada y un arreglo de JavaScript.
+
+Resultados obtenidos:
+
+| Implementación               | Tiempo |
+| Cola enlazada                | 17.759 ms |
+| Arreglo con push() y shift() | 984.892 ms |
+
+El arreglo tardó aproximadamente 55,5 veces más que la cola enlazada en esta ejecución.
+
+Análisis:
+
+La cola enlazada realiza la operación desencolar() en O(1), porque únicamente actualiza la referencia frente para apuntar al siguiente nodo.
+
+En cambio, el método shift() de los arreglos requiere reorganizar los elementos restantes, por lo que su complejidad es O(n).
+
+Los resultados muestran la ventaja de utilizar una cola enlazada cuando se necesitan retirar elementos frecuentemente desde el inicio. Los tiempos pueden variar según el equipo y las condiciones de ejecución.
+
+Diagrama de la cola
+
+Estado inicial:
+
+frente → null  
+final → null
+
+Después de encolar a Lola, Toby y Mía:
+
+frente → [Lola] → [Toby] → [Mía] → null  
+                                      ↑  
+                                     final
+
+Después de desencolar una vez:
+
+frente → [Toby] → [Mía] → null  
+                         ↑  
+                        final
+
+La operación desencolar elimina a Lola y actualiza la referencia frente para que apunte a Toby. La referencia final permanece apuntando a Mía.
+
+ Complejidad de las operaciones
+
+ Método         Complejidad      Justificación 
+
+ encolar()      O(1)             Agrega el nodo usando la referencia final, sin recorrer la cola. 
+ desencolar()   O(1)             Actualiza frente para apuntar al siguiente nodo. 
+ verFrente()    O(1)             Consulta directamente el nodo frente. 
+ estaVacia()    O(1)             Comprueba si frente es null. 
+ tamanio()      O(1)             Devuelve el contador cantidad.
