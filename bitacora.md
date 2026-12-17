@@ -540,3 +540,5 @@ Análisis:
 El resultado del programa coincide con la simulación manual. Se respetó la prioridad de las urgencias y el orden de llegada dentro de cada categoría. Ninguna mascota fue atendida antes de su llegada.
 
 No se identificaron errores en la simulación.
+
+Se implementó la pila utilizando nodos enlazados y reutilizando la clase Nodo. Se eligió esta estructura porque permite insertar y retirar elementos desde el tope sin desplazar otros elementos. Todas las operaciones principales tienen complejidad temporal O(1).
