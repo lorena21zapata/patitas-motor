@@ -513,3 +513,30 @@ La operación desencolar elimina a Lola y actualiza la referencia frente para qu
  verFrente()    O(1)             Consulta directamente el nodo frente. 
  estaVacia()    O(1)             Comprueba si frente es null. 
  tamanio()      O(1)             Devuelve el contador cantidad.
+
+ MiniReto 6 
+
+Se realizó una simulación de siete turnos, considerando una duración de 20 minutos por atención y prioridad para las urgencias.
+
+Orden de atención obtenido:
+
+ Mascota  Hora de llegada  Hora de atención   Espera 
+
+ Toby     08:00            08:00              0 min 
+ Luna     08:10            08:20              10 min 
+ Kira     08:25            08:40              15 min 
+ Rocky    09:00            09:00              0 min 
+ Max      08:05            09:20              75 min 
+ Simón    08:20            09:40              80 min 
+ Nala     08:40            10:00              80 min 
+
+Promedios de espera:
+
+- Urgencias: 8,33 minutos.
+- Consultas generales: 58,75 minutos.
+
+Análisis:
+
+El resultado del programa coincide con la simulación manual. Se respetó la prioridad de las urgencias y el orden de llegada dentro de cada categoría. Ninguna mascota fue atendida antes de su llegada.
+
+No se identificaron errores en la simulación.
