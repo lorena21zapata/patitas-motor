@@ -542,3 +542,65 @@ El resultado del programa coincide con la simulación manual. Se respetó la pri
 No se identificaron errores en la simulación.
 
 Se implementó la pila utilizando nodos enlazados y reutilizando la clase Nodo. Se eligió esta estructura porque permite insertar y retirar elementos desde el tope sin desplazar otros elementos. Todas las operaciones principales tienen complejidad temporal O(1).
+
+MiniReto 7 
+1. Implementación de Pila
+
+Se implementó la estructura de datos Pila (LIFO) utilizando nodos enlazados y reutilizando la clase `Nodo`.
+
+Métodos implementados:
+- `apilar(dato)`: agrega un elemento al tope.
+- `desapilar()`: retira y devuelve el elemento del tope.
+- `verTope()`: consulta el elemento superior sin retirarlo.
+- `estaVacia()`: verifica si la pila está vacía.
+- `tamanio()`: devuelve la cantidad de elementos.
+
+Se eligió una lista enlazada porque permite agregar y retirar elementos en tiempo constante, sin desplazar otros elementos.
+
+2. Implementación de Editor
+
+Se creó la clase `Editor`, que integra `RegistroClinico` y dos pilas:
+
+- `pilaDeshacer`: almacena las acciones que pueden revertirse.
+- `pilaRehacer`: almacena las acciones que pueden repetirse.
+
+Cada acción se representa mediante un objeto que contiene su tipo, la mascota y la atención correspondiente. Para las eliminaciones también se almacena la atención anterior, con el fin de recuperar la posición original.
+
+Métodos implementados:
+- `agregar(mascota, atencion)`
+- `eliminar(mascota, condicion)`
+- `deshacer()`
+- `rehacer()`
+
+Cuando se realiza una nueva acción, se limpia la pila de rehacer para evitar repetir operaciones que ya no corresponden al estado actual.
+
+3. Pruebas realizadas
+
+Se verificó la siguiente secuencia:
+ Paso  Operación     Resultado 
+
+| 1    | Agregar A    | Correcto |
+| 2    | Agregar B    | Correcto |
+| 3    | Eliminar A   | Correcto |
+| 4    | Deshacer     | Recupera A |
+| 5    | Deshacer     | Retira B |
+| 6    | Rehacer      | Recupera B |
+| 7    | Agregar C    | Limpia la pila de rehacer |
+| 8    | Rehacer      | No ejecuta ninguna acción |
+
+También se probaron las operaciones `deshacer()` y `rehacer()` con las pilas vacías. Ambas devolvieron `false` sin generar errores.
+
+4. Complejidad
+
+| Operación | Complejidad |
+| apilar    | O(1)        |
+| desapilar | O(1)        |
+| verTope   | O(1)        |
+| estaVacia | O(1)        |
+| tamanio   | O(1)        |
+
+Las operaciones principales de la pila tienen complejidad O(1). La búsqueda y eliminación de atenciones en la lista enlazada dependen de la cantidad de elementos.
+
+5. Conclusión
+
+La implementación permitió integrar dos pilas para construir un sistema de deshacer y rehacer. Se comprobó el comportamiento LIFO, la recuperación de elementos en su posición original y la limpieza del historial de rehacer cuando se registra una nueva acción.
