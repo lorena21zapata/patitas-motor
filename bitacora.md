@@ -674,3 +674,76 @@ El método devolvió `null` y permitió mostrar un mensaje indicando que no hab�
 La integración permitió ejecutar una simulación completa de la recepción, gestionar las prioridades de atención, actualizar los historiales clínicos y corregir registros mediante el sistema de deshacer.
 
 Se completó la integración de las estructuras de datos desarrolladas en los MiniRetos anteriores para construir Patitas v0.2.
+
+Minireto 9 
+
+Diseño de las funciones recursivas
+
+A. contarServicios(categoria)
+
+Caso base: cuando una categoría no tiene subcategorías (subcategorias: []), se cuentan únicamente sus servicios propios.
+
+Reducción: recorrer cada subcategoría y llamar nuevamente a contarServicios() con ella.
+
+Combinación: sumar la cantidad de servicios propios con los resultados obtenidos de todas las subcategorías.
+
+Resultado: con el catálogo original se obtienen 9 servicios. Después de agregar Oftalmología, se obtienen 10.
+
+B. listarCatalogo(categoria, nivel)
+
+Caso base: cuando una categoría no tiene subcategorías, no se realizan más llamadas recursivas.
+
+Reducción: recorrer cada subcategoría y llamar nuevamente a listarCatalogo(), aumentando el nivel de profundidad.
+
+Combinación: mostrar el nombre de la categoría y sus servicios con sangría según el nivel. Se utiliza " ".repeat() para generar los espacios.
+
+Resultado: se imprime el catálogo completo con sus categorías, subcategorías, servicios y precios.
+
+C. profundidad(categoria)
+
+Caso base: cuando una categoría no tiene subcategorías, su profundidad es 1.
+
+Reducción: calcular recursivamente la profundidad de cada subcategoría.
+
+Combinación: identificar la mayor profundidad entre las subcategorías y sumarle 1 para incluir la categoría actual.
+
+Resultado: el catálogo original tiene una profundidad de 3 niveles y, después de agregar Oftalmología, tiene 4 niveles.
+
+3. Pruebas realizadas
+
+Función               Catálogo original           Con Oftalmología
+
+contarServicios()             9                         10
+
+listarCatalogo()      Jerarquía completa          Jerarquía completa
+
+profundidad()                 3                           4
+
+Las tres funciones se actualizaron correctamente después de modificar el objeto del catálogo, sin cambiar su código.
+
+4. Traza de la pila de llamadas: contarServicios("Cirugías")
+
+La categoría Cirugías no tiene servicios propios, pero contiene dos subcategorías: Esterilización y Limpieza dental.
+
+Orden         Llamada       Servicios propios     Acción
+1             Cirugías              0             Llama a Esterilización
+
+2             Esterilización        2             Devuelve 2
+
+3             Cirugías              0             Recibe 2 y continúa
+
+4             Limpieza dental       1             Devuelve 1
+
+5             Cirugías              0             Suma los resultados y devuelve 3
+
+Cálculo final:
+
+0 + 2 + 1 = 3
+
+La función devuelve 3 servicios para la categoría Cirugías.
+
+5. Conclusión
+
+En este ejercicio comprendí cómo utilizar la recursividad para recorrer estructuras jerárquicas de profundidad variable. Aprendí a identificar el caso base, la reducción y la combinación de resultados en cada función.
+
+También comprobé que las funciones recursivas permiten agregar nuevas subcategorías sin modificar la lógica del programa, facilitando el mantenimiento y la escalabilidad del catálogo.
