@@ -812,11 +812,10 @@ Cada método utiliza una función auxiliar que recibe un nodo. El caso base es `
 
 Se realizaron pruebas con los historiales de Lola, Toby y Mía.
 
-| Mascota | Tamaño | Costo total |
-|---|---:|---:|
-| Lola | 3 | $275.000 |
-| Toby | 3 | $265.000 |
-| Mía | 2 | $280.000 |
+ Mascota  Tamaño  Costo total 
+ Lola     3       $275.000 
+ Toby     3       $265.000 
+ Mía      2       $280.000 
 
 Las versiones iterativas y recursivas devolvieron los mismos resultados.
 
@@ -847,12 +846,11 @@ La versión iterativa pudo recorrer todos los nodos porque reutiliza variables y
 
 5. Comparación de complejidades
 
-| Operación | Tiempo iterativo | Espacio iterativo | Tiempo recursivo | Espacio recursivo |
-|---|---|---|---|---|
-| Contar nodos | O(n) | O(1) | O(n) | O(n) |
-| Sumar costos | O(n) | O(1) | O(n) | O(n) |
-| Buscar | O(n) | O(1) | O(n) | O(n) |
-| Imprimir al revés | — | — | O(n) | O(n) |
+ Operación          Tiempo iterativo | Espacio iterativo | Tiempo recursivo | Espacio recursivo |
+ Contar nodos       O(n)               O(1)                O(n)               O(n) 
+ Sumar costos       O(n)               O(1)                O(n)               O(n) 
+ Buscar             O(n)               O(1)                O(n)               O(n) 
+ Imprimir al revés  —                  —                   O(n)               O(n) 
 
 En búsqueda, el tiempo puede ser O(1) en el mejor caso y O(n) en el peor caso. La versión recursiva utiliza espacio O(k), donde k es la profundidad alcanzada.
 
