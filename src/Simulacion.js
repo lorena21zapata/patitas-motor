@@ -1,4 +1,5 @@
-
+const Editor = require("./Editor");
+const editor = new Editor();
 const Recepcion = require("./Recepcion");
 
 const recepcion = new Recepcion();
@@ -53,10 +54,34 @@ while (
 
   // Llamar al siguiente turno según la prioridad
   const turno = recepcion.llamarSiguiente();
-
+    if (turno === null) {
+    console.log("No hay mascotas pendientes por atender.");
+    break;
+    }
   const horaInicio = tiempoActual;
   const tiempoEspera = horaInicio - turno.horaLlegada;
+  const atencion = {
+    motivo: turno.motivo,
+    hora: convertirHora(horaInicio),
+    tipo: turno.tipo
+  };
 
+  if (turno.mascota === "Toby") {
+  console.log("\n¡ERROR! La atención de Toby se registró en Max.");
+
+  editor.agregar("Max", atencion);
+
+  console.log("Deshaciendo registro incorrecto...");
+  editor.deshacer();
+
+  console.log("Registrando atención en el historial correcto...");
+  editor.agregar("Toby", atencion);
+
+  console.log("¡Corrección realizada!\n");
+
+  } else {
+  editor.agregar(turno.mascota, atencion);
+  }
   resultados.push({
     mascota: turno.mascota,
     tipo: turno.tipo,
@@ -91,3 +116,13 @@ const promedio = lista =>
 console.log("\n===== PROMEDIOS DE ESPERA =====");
 console.log("Urgencias:", promedio(urgencias), "minutos");
 console.log("Generales:", promedio(generales), "minutos");
+
+console.log("\n===== HISTORIALES CLÍNICOS =====");
+
+for (const mascota in editor.registro.historiales) {
+  console.log(`\nMascota: ${mascota}`);
+
+  editor.registro.historiales[mascota].recorrer(atencion => {
+    console.log(atencion);
+  });
+}

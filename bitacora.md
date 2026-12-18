@@ -604,3 +604,73 @@ Las operaciones principales de la pila tienen complejidad O(1). La búsqueda y e
 5. Conclusión
 
 La implementación permitió integrar dos pilas para construir un sistema de deshacer y rehacer. Se comprobó el comportamiento LIFO, la recuperación de elementos en su posición original y la limpieza del historial de rehacer cuando se registra una nueva acción.
+
+MiniReto 8 – Patitas v0.2: la recepción completa
+
+ 1. Integración de estructuras de datos
+
+Se integraron las estructuras desarrolladas en los retos anteriores para construir una simulación completa de la recepción de la clínica Patitas.
+
+La simulación conecta las siguientes clases:
+
+- `Cola`: administra los turnos de las mascotas.
+- `Pila`: permite implementar las operaciones de deshacer y rehacer.
+- `ListaEnlazada`: almacena las atenciones de cada mascota.
+- `RegistroClinico`: administra los historiales clínicos.
+- `Recepcion`: gestiona las colas de urgencias y consultas generales.
+- `Editor`: registra, elimina y revierte acciones sobre los historiales.
+
+ 2. Tabla de estructuras de datos
+
+| Estructura | Principio | Uso en Patitas | Operaciones y complejidad |
+|---|---|---|---|
+| Cola | FIFO | Organiza los turnos de urgencias y consultas generales según su llegada. | `encolar()`: O(1), `desencolar()`: O(1), `verFrente()`: O(1). |
+| Pila | LIFO | Almacena las acciones para deshacer y rehacer registros clínicos. | `apilar()`: O(1), `desapilar()`: O(1), `verTope()`: O(1). |
+| Lista enlazada | Secuencial | Almacena las atenciones de cada mascota en su historial clínico. | `agregarAlFinal()`: O(1), `agregarAlInicio()`: O(1), `buscar()`: O(n), `eliminar()`: O(n). |
+| RegistroClinico | Secuencial | Organiza los historiales clínicos de las mascotas y permite registrar nuevas atenciones. | `registrarAtencion()`: O(1) para agregar al final de un historial existente. |
+| Recepcion | FIFO con prioridad | Administra dos colas independientes y atiende primero las urgencias. | `registrarLlegada()`: O(1), `llamarSiguiente()`: O(1). |
+| Editor | LIFO | Gestiona las acciones realizadas sobre los historiales y permite deshacer o rehacer cambios. | `agregar()`: O(1) para el registro y apilamiento, `deshacer()`: O(n) en operaciones sobre listas, `rehacer()`: O(1) para agregar y apilar. |
+
+3. Simulación de la mañana
+
+Se ejecutó la simulación con siete mascotas, una duración de 20 minutos por consulta y prioridad para los turnos de urgencia.
+
+Se obtuvo el siguiente orden de atención:
+
+| Mascota | Llegada  Atención | Espera 
+| Toby    | 08:00     08:00    | 0 min 
+| Luna    | 08:10     08:20    | 10 min 
+| Kira    | 08:25     08:40    | 15 min 
+| Rocky   | 09:00     09:00    | 0 min 
+| Max     | 08:05     09:20    | 75 min 
+| Simón   | 08:20     09:40    | 80 min 
+| Nala    | 08:40     10:00    | 80 min 
+
+Promedios de espera:
+
+- Urgencias: 8,33 minutos.
+- Consultas generales: 58,75 minutos.
+
+ 4. Corrección de un registro equivocado
+
+Se simuló un error de la recepcionista: la atención de Toby fue registrada inicialmente en el historial de Max.
+
+Se utilizó `editor.deshacer()` para revertir el registro incorrecto y posteriormente se agregó la atención al historial de Toby.
+
+Se comprobó que:
+
+- Max conservó únicamente su atención correspondiente.
+- Toby recibió correctamente su registro clínico.
+- Las siete mascotas terminaron con sus atenciones en los historiales correspondientes.
+
+5. Validación de seguridad
+
+Se probó el método `llamarSiguiente()` cuando las dos colas estaban vacías.
+
+El método devolvió `null` y permitió mostrar un mensaje indicando que no había mascotas pendientes por atender, sin producir errores.
+
+6. Resultado
+
+La integración permitió ejecutar una simulación completa de la recepción, gestionar las prioridades de atención, actualizar los historiales clínicos y corregir registros mediante el sistema de deshacer.
+
+Se completó la integración de las estructuras de datos desarrolladas en los MiniRetos anteriores para construir Patitas v0.2.

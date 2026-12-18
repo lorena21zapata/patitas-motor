@@ -27,3 +27,13 @@ console.log(recepcion.llamarSiguiente().mascota);
 console.log(recepcion.llamarSiguiente().mascota);
 console.log(recepcion.llamarSiguiente().mascota);
 console.log(recepcion.llamarSiguiente().mascota);
+
+console.log("\n===== PRUEBA DE SALA VACÍA =====");
+
+const turno = recepcion.llamarSiguiente();
+
+if (turno === null) {
+  console.log("No hay mascotas pendientes por atender.");
+} else {
+  console.log("Siguiente mascota:", turno.mascota);
+}
