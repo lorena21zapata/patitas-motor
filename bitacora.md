@@ -793,3 +793,79 @@ Aplicar el descuento del 10 % en cada llamada recursiva produce descuentos acumu
 Conclusión
 
 Este reto permitió aplicar la recursividad para realizar búsquedas y devolver información de estructuras jerárquicas. También permitió trabajar con arreglos, retorno temprano, funciones auxiliares y acumulación de resultados.
+
+
+MiniReto 11
+
+1. Implementación
+
+Se agregaron cuatro métodos recursivos a `ListaEnlazada`:
+
+- `tamanioRecursivo()`: cuenta los nodos de la lista.
+- `costoTotalRecursivo()`: suma el costo de todas las atenciones.
+- `buscarRecursivo(condicion)`: busca una atención que cumpla una condición.
+- `imprimirAlReves()`: imprime las atenciones desde la última hasta la primera.
+
+Cada método utiliza una función auxiliar que recibe un nodo. El caso base es `nodo === null`, que indica que se llegó al final de la lista.
+
+2. Comparación de resultados
+
+Se realizaron pruebas con los historiales de Lola, Toby y Mía.
+
+| Mascota | Tamaño | Costo total |
+|---|---:|---:|
+| Lola | 3 | $275.000 |
+| Toby | 3 | $265.000 |
+| Mía | 2 | $280.000 |
+
+Las versiones iterativas y recursivas devolvieron los mismos resultados.
+
+En las búsquedas, se encontró la vacunación anual de Lola y Toby. Para Mía, el resultado fue `null`, porque no tiene una atención de vacunación registrada.
+
+3. Impresión en orden inverso
+
+Se comprobó que `imprimirAlReves()` muestra las atenciones desde la más reciente hasta la más antigua.
+
+Esto funciona gracias a la pila de llamadas: primero se realizan las llamadas recursivas hasta llegar al final de la lista. Después, cuando las llamadas comienzan a retornar, se ejecuta `console.log()` para cada nodo.
+
+No fue necesario utilizar arreglos ni pilas explícitas.
+
+4. Experimento con 100.000 nodos
+
+Se creó una lista enlazada con 100.000 atenciones y se ejecutó `tamanioRecursivo()`.
+
+Resultado obtenido:
+
+- Nodos creados: 100000.
+- Resultado recursivo: `RangeError`.
+- Mensaje: `Maximum call stack size exceeded`.
+- Resultado iterativo: 100000.
+
+La versión recursiva produjo un desbordamiento de la pila de llamadas porque cada llamada necesita mantener información en memoria hasta que se resuelva la llamada anterior.
+
+La versión iterativa pudo recorrer todos los nodos porque reutiliza variables y no acumula llamadas pendientes.
+
+5. Comparación de complejidades
+
+| Operación | Tiempo iterativo | Espacio iterativo | Tiempo recursivo | Espacio recursivo |
+|---|---|---|---|---|
+| Contar nodos | O(n) | O(1) | O(n) | O(n) |
+| Sumar costos | O(n) | O(1) | O(n) | O(n) |
+| Buscar | O(n) | O(1) | O(n) | O(n) |
+| Imprimir al revés | — | — | O(n) | O(n) |
+
+En búsqueda, el tiempo puede ser O(1) en el mejor caso y O(n) en el peor caso. La versión recursiva utiliza espacio O(k), donde k es la profundidad alcanzada.
+
+6. Decisión técnica
+
+Se decidió conservar como oficiales las versiones iterativas para contar nodos, sumar costos y buscar atenciones, porque utilizan memoria auxiliar constante y funcionan mejor con listas grandes.
+
+Se conserva `imprimirAlReves()` como implementación recursiva para demostrar el funcionamiento de la pila de llamadas y recorrer la lista en orden inverso sin estructuras auxiliares.
+
+Sin embargo, esta operación recursiva debe utilizarse con listas de tamaño moderado, porque puede producir un desbordamiento de la pila con listas muy grandes.
+
+7. Conclusión
+
+La recursividad permite expresar algunas operaciones de forma clara y cercana a la estructura de una lista enlazada. Sin embargo, también implica un consumo adicional de memoria por la pila de llamadas.
+
+El experimento con 100.000 nodos permitió comprobar que una solución iterativa puede ser más conveniente para operaciones que necesitan procesar listas grandes.
