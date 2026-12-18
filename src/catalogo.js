@@ -99,9 +99,92 @@ function profundidad(categoria) {
   return 1 + maxProfundidad;
 }
 
+
+
+function buscarServicio(categoria, nombre) {
+  const encontrado = categoria.servicios.find(
+    servicio => servicio.nombre.toLowerCase() === nombre.toLowerCase()
+  );
+
+  if (encontrado) {
+    return encontrado;
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    const resultado = buscarServicio(subcategoria, nombre);
+
+    if (resultado !== null) {
+      return resultado;
+    }
+  }
+
+  return null;
+}
+
+function rutaDeServicio(categoria, nombre) {
+  const encontrado = categoria.servicios.find(
+    servicio => servicio.nombre.toLowerCase() === nombre.toLowerCase()
+  );
+
+  if (encontrado) {
+    return [categoria.nombre, encontrado.nombre];
+  }
+
+
+  for (const subcategoria of categoria.subcategorias) {
+    const ruta = rutaDeServicio(subcategoria, nombre);
+
+    if (ruta !== null) {
+      return [categoria.nombre, ...ruta];
+    }
+  }
+
+  return null;
+}
+
+
+function sumarServicios(categoria) {
+  let total = 0;
+
+  for (const servicio of categoria.servicios) {
+    total += servicio.precio;
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    total += sumarServicios(subcategoria);
+  }
+
+  return total;
+}
+
+function precioPaquete(categoria) {
+  const subtotal = sumarServicios(categoria);
+  const descuento = subtotal * 0.10;
+
+  return subtotal - descuento;
+}
+
+
+function serviciosEnRango(categoria, min, max) {
+  const encontrados = categoria.servicios.filter(
+    servicio => servicio.precio >= min && servicio.precio <= max
+  );
+
+  for (const subcategoria of categoria.subcategorias) {
+    encontrados.push(...serviciosEnRango(subcategoria, min, max));
+  }
+
+  return encontrados;
+}
+
+
 module.exports = {
   catalogo,
   contarServicios,
   listarCatalogo,
-  profundidad
+  profundidad,
+  buscarServicio,
+  rutaDeServicio,
+  precioPaquete,
+  serviciosEnRango
 };

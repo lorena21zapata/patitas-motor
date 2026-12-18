@@ -747,3 +747,49 @@ La función devuelve 3 servicios para la categoría Cirugías.
 En este ejercicio comprendí cómo utilizar la recursividad para recorrer estructuras jerárquicas de profundidad variable. Aprendí a identificar el caso base, la reducción y la combinación de resultados en cada función.
 
 También comprobé que las funciones recursivas permiten agregar nuevas subcategorías sin modificar la lógica del programa, facilitando el mantenimiento y la escalabilidad del catálogo.
+
+MiniReto 10 
+
+1. buscarServicio(categoria, nombre)
+
+- Caso base: se encuentra el servicio y se devuelve su objeto.
+- Reducción: buscar en cada subcategoría.
+- Combinación: devolver el primer resultado encontrado. Si no existe en ninguna categoría, devolver `null`.
+- Se utiliza `find()` y retorno temprano.
+
+2. rutaDeServicio(categoria, nombre)
+
+- Caso base: cuando se encuentra el servicio, se devuelve un arreglo con el nombre de la categoría y el servicio.
+- Reducción: buscar recursivamente en las subcategorías.
+- Combinación: agregar el nombre de la categoría actual a la ruta encontrada mediante el operador spread (`...`).
+- Si el servicio no existe, devolver `null`.
+
+3. precioPaquete(categoria)
+
+- Se implementó una función auxiliar llamada `sumarServicios()` que suma recursivamente los precios de todos los servicios.
+- La función principal `precioPaquete()` recibe el subtotal y aplica el descuento del 10 % una sola vez.
+- Se separó la suma del descuento para evitar aplicarlo repetidamente en cada llamada recursiva.
+
+4. serviciosEnRango(categoria, min, max)
+
+- Caso base: cuando no hay subcategorías, se devuelven los servicios propios que cumplen el rango.
+- Reducción: recorrer recursivamente las subcategorías.
+- Combinación: reunir los resultados de todas las categorías en un solo arreglo.
+- Se utiliza `filter()` para seleccionar los servicios cuyo precio está entre el mínimo y el máximo, incluidos ambos límites.
+
+5. Pruebas realizadas
+
+- Búsqueda de un servicio del primer nivel: Consulta general.
+- Búsqueda de un servicio de mayor profundidad: Gata.
+- Búsqueda de un servicio inexistente: Peluquería.
+- Verificación de las rutas completas.
+- Cálculo del paquete de Cirugías: subtotal de $780.000 y precio final de $702.000.
+- Filtrado de servicios entre $50.000 y $150.000.
+
+6. Error común identificado
+
+Aplicar el descuento del 10 % en cada llamada recursiva produce descuentos acumulados y un precio incorrecto. Por eso, primero se suman todos los servicios y después se aplica el descuento una sola vez.
+
+Conclusión
+
+Este reto permitió aplicar la recursividad para realizar búsquedas y devolver información de estructuras jerárquicas. También permitió trabajar con arreglos, retorno temprano, funciones auxiliares y acumulación de resultados.
