@@ -1,4 +1,4 @@
-const ListaEnlazada = require("../src/ListaEnlazada");
+const ListaEnlazada = require("../src/estructuras/ListaEnlazada");
 
 const lista = new ListaEnlazada();
 
@@ -22,7 +22,6 @@ try {
   console.log(error.message);
 }
 
-// Contar iterativamente
 function contarIterativo(lista) {
   let contador = 0;
   let actual = lista.cabeza;

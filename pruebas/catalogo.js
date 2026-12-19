@@ -7,7 +7,7 @@ const {
   rutaDeServicio,
   precioPaquete,
   serviciosEnRango
-} = require("../src/catalogo");
+} = require("../src/dominio/catalogo");
 
 console.log("Total de servicios:", contarServicios(catalogo));
 

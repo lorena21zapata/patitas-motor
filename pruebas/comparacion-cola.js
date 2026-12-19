@@ -1,5 +1,5 @@
 
-const Cola = require("../src/Cola");
+const Cola = require("../src/estructuras/Cola");
 
 const CANTIDAD = 100000;
 

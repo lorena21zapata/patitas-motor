@@ -1,9 +1,8 @@
 
-const RegistroClinico = require("./RegistroClinico");
+const RegistroClinico = require("./dominio/RegistroClinico");
 
 const registro = new RegistroClinico();
 
-// Datos de Lola
 registro.registrarAtencion("Lola", {
   fecha: "02/02",
   motivo: "Vacunación anual",
@@ -25,7 +24,6 @@ registro.registrarAtencion("Lola", {
   costo: 150000
 });
 
-// Datos de Toby
 registro.registrarAtencion("Toby", {
   fecha: "10/01",
   motivo: "Consulta por cojera",
@@ -47,7 +45,6 @@ registro.registrarAtencion("Toby", {
   costo: 85000
 });
 
-// Datos de Mía
 registro.registrarAtencion("Mía", {
   fecha: "18/02",
   motivo: "Esterilización",
@@ -62,7 +59,6 @@ registro.registrarAtencion("Mía", {
   costo: 0
 });
 
-// Generar reporte
 for (const mascota in registro.historiales) {
   const historial = registro.historiales[mascota];
   const atenciones = historial.aArreglo();
@@ -84,7 +80,6 @@ for (const mascota in registro.historiales) {
   console.log("Número de atenciones:", historial.obtenerTamanio());
   console.log("Costo total: $" + costoTotal.toLocaleString("es-CO"));
 
-  // Buscar la última vacunación registrada
   const ultimaVacunacion = historial.buscar(function(atencion) {
     return atencion.motivo.toLowerCase().includes("vacunación");
   });

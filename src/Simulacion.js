@@ -1,128 +1,137 @@
-const Editor = require("./Editor");
-const editor = new Editor();
-const Recepcion = require("./Recepcion");
 
-const recepcion = new Recepcion();
+function ejecutarSimulacion() {
 
-const DURACION_ATENCION = 20;
+  const Editor = require("./dominio/Editor");
+  const editor = new Editor();
+  const Recepcion = require("./dominio/Recepcion");
 
-const turnos = [
-  { mascota: "Toby", horaLlegada: 480, tipo: "General", motivo: "Control de vacunas" },
-  { mascota: "Max", horaLlegada: 485, tipo: "General", motivo: "Revisión de piel" },
-  { mascota: "Luna", horaLlegada: 490, tipo: "Urgencia", motivo: "Intoxicación" },
-  { mascota: "Simón", horaLlegada: 500, tipo: "General", motivo: "Corte de uñas" },
-  { mascota: "Kira", horaLlegada: 505, tipo: "Urgencia", motivo: "Herida en pata" },
-  { mascota: "Nala", horaLlegada: 520, tipo: "General", motivo: "Desparasitación" },
-  { mascota: "Rocky", horaLlegada: 540, tipo: "Urgencia", motivo: "Dificultad para respirar" }
-];
+  const recepcion = new Recepcion();
 
-function convertirHora(minutos) {
-  const horas = Math.floor(minutos / 60);
-  const minutosRestantes = minutos % 60;
+  const DURACION_ATENCION = 20;
 
-  return `${String(horas).padStart(2, "0")}:${String(minutosRestantes).padStart(2, "0")}`;
-}
+  const turnos = [
+    { mascota: "Toby", horaLlegada: 480, tipo: "General", motivo: "Control de vacunas" },
+    { mascota: "Max", horaLlegada: 485, tipo: "General", motivo: "Revisión de piel" },
+    { mascota: "Luna", horaLlegada: 490, tipo: "Urgencia", motivo: "Intoxicación" },
+    { mascota: "Simón", horaLlegada: 500, tipo: "General", motivo: "Corte de uñas" },
+    { mascota: "Kira", horaLlegada: 505, tipo: "Urgencia", motivo: "Herida en pata" },
+    { mascota: "Nala", horaLlegada: 520, tipo: "General", motivo: "Desparasitación" },
+    { mascota: "Rocky", horaLlegada: 540, tipo: "Urgencia", motivo: "Dificultad para respirar" }
+  ];
 
-let tiempoActual = 480;
-let indiceLlegada = 0;
+  function convertirHora(minutos) {
+    const horas = Math.floor(minutos / 60);
+    const minutosRestantes = minutos % 60;
 
-const resultados = [];
+    return `${String(horas).padStart(2, "0")}:${String(minutosRestantes).padStart(2, "0")}`;
+  }
 
-while (
-  indiceLlegada < turnos.length ||
-  !recepcion.urgencias.estaVacia() ||
-  !recepcion.generales.estaVacia()
-) {
+  let tiempoActual = 480;
+  let indiceLlegada = 0;
 
-  // Registrar las mascotas que ya llegaron
+  const resultados = [];
+
+
+
   while (
-    indiceLlegada < turnos.length &&
-    turnos[indiceLlegada].horaLlegada <= tiempoActual
+    indiceLlegada < turnos.length ||
+    !recepcion.urgencias.estaVacia() ||
+    !recepcion.generales.estaVacia()
   ) {
-    recepcion.registrarLlegada(turnos[indiceLlegada]);
-    indiceLlegada++;
-  }
 
-  // Si no hay turnos esperando, avanzar hasta la siguiente llegada
-  if (
-    recepcion.urgencias.estaVacia() &&
-    recepcion.generales.estaVacia()
-  ) {
-    tiempoActual = turnos[indiceLlegada].horaLlegada;
-    continue;
-  }
-
-  // Llamar al siguiente turno según la prioridad
-  const turno = recepcion.llamarSiguiente();
-    if (turno === null) {
-    console.log("No hay mascotas pendientes por atender.");
-    break;
+    while (
+      indiceLlegada < turnos.length &&
+      turnos[indiceLlegada].horaLlegada <= tiempoActual
+    ) {
+      recepcion.registrarLlegada(turnos[indiceLlegada]);
+      indiceLlegada++;
     }
-  const horaInicio = tiempoActual;
-  const tiempoEspera = horaInicio - turno.horaLlegada;
-  const atencion = {
-    motivo: turno.motivo,
-    hora: convertirHora(horaInicio),
-    tipo: turno.tipo
-  };
 
-  if (turno.mascota === "Toby") {
-  console.log("\n¡ERROR! La atención de Toby se registró en Max.");
+    if (
+      recepcion.urgencias.estaVacia() &&
+      recepcion.generales.estaVacia()
+    ) {
+      tiempoActual = turnos[indiceLlegada].horaLlegada;
+      continue;
+    }
 
-  editor.agregar("Max", atencion);
+    const turno = recepcion.llamarSiguiente();
 
-  console.log("Deshaciendo registro incorrecto...");
-  editor.deshacer();
+    if (turno === null) {
+      console.log("No hay mascotas pendientes por atender.");
+      break;
+    }
 
-  console.log("Registrando atención en el historial correcto...");
-  editor.agregar("Toby", atencion);
+    const horaInicio = tiempoActual;
+    const tiempoEspera = horaInicio - turno.horaLlegada;
 
-  console.log("¡Corrección realizada!\n");
+    const atencion = {
+      motivo: turno.motivo,
+      hora: convertirHora(horaInicio),
+      tipo: turno.tipo
+    };
 
-  } else {
-  editor.agregar(turno.mascota, atencion);
+    if (turno.mascota === "Toby") {
+
+      console.log("\n===== 3. CORRECCIÓN CON DESHACER Y REHACER =====");
+
+      console.log("\n¡ERROR! La atención de Toby se registró en Max.");
+
+      editor.agregar("Max", atencion);
+
+      console.log("Deshaciendo registro incorrecto...");
+      editor.deshacer();
+
+      console.log("Registrando atención en el historial correcto...");
+      editor.agregar("Toby", atencion);
+
+      console.log("¡Corrección realizada!\n");
+
+    } else {
+      editor.agregar(turno.mascota, atencion);
+    }
+
+    resultados.push({
+      mascota: turno.mascota,
+      tipo: turno.tipo,
+      horaLlegada: convertirHora(turno.horaLlegada),
+      horaAtencion: convertirHora(horaInicio),
+      espera: tiempoEspera
+    });
+
+    tiempoActual += DURACION_ATENCION;
   }
-  resultados.push({
-    mascota: turno.mascota,
-    tipo: turno.tipo,
-    horaLlegada: convertirHora(turno.horaLlegada),
-    horaAtencion: convertirHora(horaInicio),
-    espera: tiempoEspera
+
+  console.log("\n===== RESULTADOS DE LA SIMULACIÓN =====\n");
+
+  resultados.forEach(function(resultado) {
+    console.log(`Mascota: ${resultado.mascota}`);
+    console.log(`Tipo: ${resultado.tipo}`);
+    console.log(`Llegada: ${resultado.horaLlegada}`);
+    console.log(`Atención: ${resultado.horaAtencion}`);
+    console.log(`Espera: ${resultado.espera} minutos`);
+    console.log("------------------------------");
   });
 
-  // El consultorio queda ocupado durante 20 minutos
-  tiempoActual += DURACION_ATENCION;
+  const urgencias = resultados.filter(turno => turno.tipo === "Urgencia");
+  const generales = resultados.filter(turno => turno.tipo === "General");
+
+  const promedio = lista =>
+    lista.reduce((total, turno) => total + turno.espera, 0) / lista.length;
+
+  console.log("\n===== PROMEDIOS DE ESPERA =====");
+  console.log("Urgencias:", promedio(urgencias), "minutos");
+  console.log("Generales:", promedio(generales), "minutos");
+
+  console.log("\n===== 4. HISTORIALES CLÍNICOS FINALES =====");
+
+  for (const mascota in editor.registro.historiales) {
+    console.log(`\nMascota: ${mascota}`);
+
+    editor.registro.historiales[mascota].recorrer(atencion => {
+      console.log(atencion);
+    });
+  }
 }
 
-// Mostrar resultados
-console.log("\n===== SIMULACIÓN DE PATITAS =====\n");
-
-resultados.forEach(function(resultado) {
-  console.log(`Mascota: ${resultado.mascota}`);
-  console.log(`Tipo: ${resultado.tipo}`);
-  console.log(`Llegada: ${resultado.horaLlegada}`);
-  console.log(`Atención: ${resultado.horaAtencion}`);
-  console.log(`Espera: ${resultado.espera} minutos`);
-  console.log("------------------------------");
-});
-
-// Calcular promedios
-const urgencias = resultados.filter(turno => turno.tipo === "Urgencia");
-const generales = resultados.filter(turno => turno.tipo === "General");
-
-const promedio = lista =>
-  lista.reduce((total, turno) => total + turno.espera, 0) / lista.length;
-
-console.log("\n===== PROMEDIOS DE ESPERA =====");
-console.log("Urgencias:", promedio(urgencias), "minutos");
-console.log("Generales:", promedio(generales), "minutos");
-
-console.log("\n===== HISTORIALES CLÍNICOS =====");
-
-for (const mascota in editor.registro.historiales) {
-  console.log(`\nMascota: ${mascota}`);
-
-  editor.registro.historiales[mascota].recorrer(atencion => {
-    console.log(atencion);
-  });
-}
+module.exports = ejecutarSimulacion;

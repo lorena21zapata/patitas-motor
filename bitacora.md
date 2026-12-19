@@ -867,3 +867,75 @@ Sin embargo, esta operación recursiva debe utilizarse con listas de tamaño mod
 La recursividad permite expresar algunas operaciones de forma clara y cercana a la estructura de una lista enlazada. Sin embargo, también implica un consumo adicional de memoria por la pila de llamadas.
 
 El experimento con 100.000 nodos permitió comprobar que una solución iterativa puede ser más conveniente para operaciones que necesitan procesar listas grandes.
+
+MiniReto 12 – Patitas v1.0
+1. Organización del proyecto
+Se reorganizó la carpeta src/ para separar las estructuras de datos de las clases y funciones propias del dominio de la clínica.
+
+La nueva organización quedó así:
+src/
+│   reporte.js
+│   Simulacion.js
+├── dominio/
+│   catalogo.js
+│   Editor.js
+│   Recepcion.js
+│   RegistroClinico.js
+└── estructuras/
+    Cola.js
+    ListaEnlazada.js
+    Nodo.js
+    Pila.js
+Se trasladaron Nodo.js, ListaEnlazada.js, Cola.js y Pila.js a src/estructuras/. Los archivos RegistroClinico.js, Recepcion.js, Editor.js y catalogo.js quedaron en src/dominio/.
+
+Los archivos reporte.js y Simulacion.js permanecieron directamente en src/.
+2. Actualización de las rutas
+Después de mover los archivos, se actualizaron las rutas de los require() para que cada módulo pudiera localizar correctamente sus dependencias. También se actualizaron las rutas utilizadas por los archivos de prueba.
+
+Se ejecutaron las pruebas individuales después de los cambios y todas funcionaron correctamente.
+3. Pruebas generales
+Se creó pruebas/todo.js para reunir en un solo archivo las verificaciones principales del proyecto.
+
+Se incluyeron pruebas de:
+- Nodo.
+- Lista enlazada.
+- Cola.
+- Pila.
+- Registro clínico.
+- Recepción.
+- Editor.
+- Catálogo.
+Se probaron comportamientos normales y casos borde, como consultar o retirar elementos cuando las estructuras están vacías, buscar elementos inexistentes y comprobar las operaciones de deshacer y rehacer sin acciones previas.
+
+Cada prueba muestra OK cuando se cumple la condición esperada y FALLA cuando no se cumple.
+
+Resultado: la ejecución de node pruebas/todo.js mostró todas las pruebas como OK.
+4. Integración de la demostración
+Se creó demo.js en la raíz del proyecto para presentar el funcionamiento de Patitas v1.0 en cinco secciones:
+1. Catálogo y jerarquía de servicios.
+2. Simulación de la mañana en recepción.
+3. Corrección de un registro mediante deshacer y rehacer.
+4. Historiales clínicos finales.
+5. Búsqueda de un servicio, ruta dentro del catálogo y precio del paquete.
+Para reutilizar la simulación, se convirtió el contenido de src/Simulacion.js en la función ejecutarSimulacion() y se exportó mediante module.exports.
+
+Se comprobó que el módulo exportara una función y que pudiera ser invocada desde demo.js.
+
+En la búsqueda del servicio Examen ocular se obtuvo un precio de $70.000 y se mostró su ruta dentro del catálogo:
+
+Patitas → Consultas → Especializada → Oftalmología → Examen ocular.
+
+También se verificó el precio del paquete con el descuento del 10 %: $1.233.000.
+
+Resultado: node demo.js ejecutó las cinco secciones sin errores y sin encabezados duplicados.
+5. Resultado y validación
+Se ejecutaron los dos comandos principales de verificación:
+- node demo.js: mostró las cinco secciones de la demostración.
+- node pruebas/todo.js: todas las pruebas generales finalizaron con resultado OK.
+La reorganización permitió separar las estructuras de datos de la lógica del dominio y mantener las dependencias funcionando mediante las nuevas rutas.
+6. Conclusión
+Este reto permitió consolidar el trabajo de los MiniRetos anteriores en una organización modular. Se separaron las estructuras de datos y las clases del dominio, se actualizaron las dependencias y se centralizaron las pruebas principales.
+
+La creación de demo.js permitió mostrar el funcionamiento integrado de Patitas en un solo punto de entrada. Además, pruebas/todo.js facilitó comprobar el comportamiento general de las estructuras y sus casos borde.
+
+Con estos cambios, el proyecto cuenta con una organización más clara y una demostración integrada de sus funcionalidades.

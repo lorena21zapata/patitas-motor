@@ -1,4 +1,4 @@
-const Editor = require("../src/Editor");
+const Editor = require("../src/dominio/Editor");
 
 const editor = new Editor();
 
@@ -8,16 +8,13 @@ const atencion = {
   tipo: "General"
 };
 
-// Registrar equivocadamente la atención en Max
 editor.agregar("Max", atencion);
 
 console.log("Antes de corregir:");
 console.log(editor.registro.historiales);
 
-// Deshacer el registro equivocado
 editor.deshacer();
 
-// Registrar la atención en Toby
 editor.agregar("Toby", atencion);
 
 console.log("\nDespués de corregir:");
